@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPENTANCE</title>
+    <!-- Font Terminal F4 (Share Tech Mono), Orbitron & Amiri -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Amiri&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .font-terminal-f4 {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background-color: #050505;
+            position: relative;
+            z-index: 10;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 22px;
+        }
+
+        .menu-btn span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: #ffffff;
+        }
+
+        .nav-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 19px;
+            letter-spacing: 2px;
+        }
+
+        /* Container Scroll */
+        .scroll-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 20px;
+            border: none !important;
+            outline: none !important;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Kartu Beranda */
+        .surah-card {
+            background-color: #121212;
+            border: 1px solid #1f1f1f;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .surah-icon {
+            background-color: #000000;
+            border: 1px solid #222;
+            border-radius: 10px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .surah-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        .surah-info h3 {
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .surah-info p {
+            font-size: 10px;
+            color: #2b45ff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sidebar Drawer */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background-color: #121212;
+            transition: left 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+            align-self: flex-start;
+            padding: 5px;
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-avatar svg {
+            width: 50px;
+            height: 50px;
+            fill: #888888;
+        }
+
+        .dev-badge {
+            background-color: #070707;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+        }
+
+        .dev-badge h4 {
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .dev-badge span {
+            font-size: 10px;
+            color: #2b45ff;
+        }
+
+        .menu-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            text-decoration: none;
+        }
+
+        .btn-saluran {
+            background-color: #092e0f;
+            border: 1px solid #14591d;
+            color: #1ed760;
+        }
+
+        .btn-saluran svg {
+            fill: #1ed760;
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+        }
+
+        .btn-telegram {
+            background-color: #121836;
+            border: 1px solid #1e2963;
+            color: #2b45ff;
+        }
+
+        .btn-telegram svg {
+            fill: #2b45ff;
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            display: none;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Content Surah */
+        .surah-box {
+            background-color: #121212;
+            border-radius: 14px;
+            overflow: hidden;
+            border: none;
+            outline: none;
+        }
+
+        .surah-header-bar {
+            background-color: #1f1f1f;
+            text-align: center;
+            padding: 14px;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .surah-body {
+            padding: 20px;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .bismillah-sub {
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .ayah-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .ayah-arabic {
+            text-align: right;
+            font-size: 22px;
+            line-height: 2;
+            margin-bottom: 8px;
+        }
+
+        .ayah-latin {
+            font-size: 11px;
+            color: #3498db;
+            margin-bottom: 4px;
+        }
+
+        .ayah-translation {
+            font-size: 11px;
+            color: #bbb;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar dengan Font Terminal F4 -->
+    <header class="navbar">
+        <button class="menu-btn" id="openMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-title font-terminal-f4" id="navTitle">REPENTANCE</div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <button class="back-btn" id="closeMenu">
+            <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        
+        <div class="profile-container">
+            <div class="profile-avatar">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+        </div>
+
+        <div class="dev-badge">
+            <h4 class="font-terminal-f4">@Kenzzqaic</h4>
+            <span class="font-terminal-f4">Developer</span>
+        </div>
+
+        <a href="https://whatsapp.com/channel/0029VbD9R3SCcW4jsQYz441j" target="_blank" class="menu-link-btn btn-saluran font-terminal-f4">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+            SALURAN
+        </a>
+
+        <a href="https://t.me/KenzXb1" target="_blank" class="menu-link-btn btn-telegram font-terminal-f4">
+            <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            TELEGRAM
+        </a>
+    </div>
+
+    <!-- Container Scroll -->
+    <div class="scroll-container" id="scrollContainer">
+        <main id="mainPage">
+            <div class="surah-card" id="openSurahAlMulk">
+                <div class="surah-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 2H9c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 4h10v16H9V4zm-3 2H4v14c0 1.1.9 2 2 2h12v-2H6V6z"/></svg>
+                </div>
+                <div class="surah-info">
+                    <h3 class="font-orbitron">SURAH AL-MULK</h3>
+                    <p class="font-terminal-f4">PENOLONG SIKSA KUBUR</p>
+                </div>
+            </div>
+        </main>
+
+        <section id="surahPage" style="display: none;">
+            <div class="surah-box">
+                <div class="surah-header-bar font-orbitron">SURAH</div>
+                <div class="surah-body">
+                    <div class="bismillah font-arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                    <div class="bismillah-sub font-terminal-f4">Bismillāhir-raḥmānir-raḥīm<br>Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.</div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">1. تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</div>
+                        <div class="ayah-latin font-terminal-f4">Tabārakallażī biyadihil-mulku wa huwa ‘alā kulli syai’in qadīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Mahasuci Allah yang menguasai segala kerajaan, dan Dia Mahakuasa atas segala sesuatu.</div>
+                    </div>
+                    
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">2. الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ الْعَزِيزُ الْغَفُورُ</div>
+                        <div class="ayah-latin font-terminal-f4">Allażī khalaqal-mauta wal-ḥayāta liyabluwakum ayyukum aḥsanu ‘amalan wa huwal-‘azīzul-gafūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Yang menciptakan mati dan hidup untuk menguji kamu, siapa di antara kamu yang paling baik amalnya. Dia Mahaperkasa, Maha Pengampun.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">3. الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِنْ تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِنْ فُطُورٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Allażī khalaqa sab‘a samāwātin ṭibāqā. Mā tarā fī khalqir-raḥmāni min tafāwut. Farji‘il-baṣara hal tarā min fuṭūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Yang menciptakan tujuh langit berlapis-lapis. Tidak akan kamu lihat sesuatu yang tidak seimbang pada ciptaan Tuhan Yang Maha Pengasih. Maka lihatlah sekali lagi, adakah kamu melihat suatu cela?</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">4. ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنْقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ</div>
+                        <div class="ayah-latin font-terminal-f4">Ṡummarji‘il-baṣara karrataini yanqalib ilaikal-baṣaru khāsi’an wa huwa ḥasīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Kemudian ulangilah pandanganmu sekali lagi dan sekali lagi, niscaya pandanganmu akan kembali kepadamu dalam keadaan kecewa dan lelah.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">5. وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ وَجَعَلْنَاهَا رُجُومًا لِلشَّيَاطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ السَّعِيرِ</div>
+                        <div class="ayah-latin font-terminal-f4">Wa laqad zayyannas-samā’ad-dunyā bimaṣābīḥa wa ja‘alnāhā rujūmal lisy-syayāṭīn, wa a‘tadnā lahum ‘ażābas-sa‘īr.</div>
+                        <div class="ayah-translation font-terminal-f4">Sungguh, Kami telah menghiasi langit yang dekat dengan lampu-lampu, dan Kami menjadikannya sebagai alat pelempar setan-setan. Kami menyediakan bagi mereka azab neraka yang menyala-nyala.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">6. وَلِلَّذِينَ كَفَرُوا بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ الْمَصِيرُ</div>
+                        <div class="ayah-latin font-terminal-f4">Wa lilladzīna kafarū birabbihim ‘ażābu jahannam, wa bi’sal-maṣīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Bagi orang-orang yang kufur kepada Tuhannya terdapat azab Jahanam. Itulah seburuk-buruk tempat kembali.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">7. إِذَا أُلْقُوا فِيهَا سَمِعُوا لَهَا شَهِيقًا وَهِيَ تَفُورُ</div>
+                        <div class="ayah-latin font-terminal-f4">Idzā ulqū fīhā sami‘ū lahā syahīqan wa hiya tafūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Apabila mereka dilemparkan ke dalamnya, mereka mendengar suara yang mengerikan darinya, sementara neraka itu bergolak.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">8. تَكَادُ تَمَيَّزُ مِنَ الْغَيْظِ ۖ كُلَّمَا أُلْقِيَ فِيهَا فَوْجٌ سَأَلَهُمْ خَزَنَتُهَا أَلَمْ يَأْتِكُمْ نَذِيرٌ</div>
+                        <div class="ayah-latin font-terminal-f4">Takādu tamayyazu minal-gaiẓ. Kullamā ulqiya fīhā faujun sa’alahum khazanatuhā alam ya’tikum nażīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Hampir-hampir neraka itu terpecah karena marah. Setiap kali sekelompok orang dilemparkan ke dalamnya, para penjaganya bertanya, “Apakah belum pernah datang kepada kamu seorang pemberi peringatan?”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">9. قَالُوا بَلَىٰ قَدْ جَاءَنَا نَذِيرٌ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ اللَّهُ مِنْ شَيْءٍ إِنْ أَنْتُمْ إِلَّا فِي ضَلَالٍ كَبِيرٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Qālū balā qad jā’anā nażīrun fakadzdzabnā wa qulnā mā nazzalallāhu min syai’in in antum illā fī ḍalālin kabīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Mereka menjawab, “Benar, sungguh telah datang kepada kami seorang pemberi peringatan, tetapi kami mendustakannya dan berkata, ‘Allah tidak menurunkan sesuatu pun; kamu hanyalah berada dalam kesesatan yang besar.’”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">10. وَقَالُوا لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِي أَصْحَابِ السَّعِيرِ</div>
+                        <div class="ayah-latin font-terminal-f4">Wa qālū lau kunnā nasma‘u au na‘qilu mā kunnā fī aṣḥābis-sa‘īr.</div>
+                        <div class="ayah-translation font-terminal-f4">Mereka berkata, “Sekiranya dahulu kami mendengarkan atau menggunakan akal, niscaya kami tidak termasuk penghuni neraka yang menyala-nyala.”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">11. فَاعْتَرَفُوا بِذَنْبِهِمْ فَسُحْقًا لِأَصْحَابِ السَّعِيرِ</div>
+                        <div class="ayah-latin font-terminal-f4">Fa‘tarafū bidzanbihim fa suḥqan li’aṣḥābis-sa‘īr.</div>
+                        <div class="ayah-translation font-terminal-f4">Mereka mengakui dosa mereka. Maka, binasalah para penghuni neraka yang menyala-nyala itu.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">12. إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ لَهُمْ مَغْفِرَةٌ وَأَجْرٌ كَبِيرٌ</div>
+                        <div class="ayah-latin font-terminal-f4">Innalladzīna yakhsyauna rabbahum bil-gaibi lahum magfiratun wa ajrun kabīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Sesungguhnya orang-orang yang takut kepada Tuhannya meskipun tidak melihat-Nya, bagi mereka ampunan dan pahala yang besar.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">13. وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ</div>
+                        <div class="ayah-latin font-terminal-f4">Wa asirrū qaulakum awijharū bih, innahū ‘alīmun biżātiṣ-ṣudūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Rahasiakanlah perkataanmu atau nyatakanlah; sungguh, Dia Maha Mengetahui segala isi hati.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">14. أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ</div>
+                        <div class="ayah-latin font-terminal-f4">Alā ya‘lamu man khalaq, wa huwal-laṭīful-khabīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Tidakkah Dia yang menciptakan itu mengetahui? Dia Mahahalus, Maha Mengetahui.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">15. هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ ۖ وَإِلَيْهِ النُّشُورُ</div>
+                        <div class="ayah-latin font-terminal-f4">Huwalladzī ja‘ala lakumul-arḍa żalūlan famsyū fī manākibihā wa kulū mir-rizqih, wa ilaihin-nusyūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Dialah yang menjadikan bumi mudah bagi kamu. Maka berjalanlah di segala penjurunya dan makanlah sebagian dari rezeki-Nya. Kepada-Nyalah kamu dibangkitkan.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">16. أَأَمِنْتُمْ مَنْ فِي السَّمَاءِ أَنْ يَخْسِفَ بِكُمُ الْأَرْضَ فَإِذَا هِيَ تَمُورُ</div>
+                        <div class="ayah-latin font-terminal-f4">A-amintum man fis-samā’i ay yakhsifa bikumul-arḍa fa iżā hiya tamūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Apakah kamu merasa aman terhadap Dia yang di langit bahwa Dia tidak akan membuat bumi menelan kamu, lalu tiba-tiba bumi itu berguncang?</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">17. أَمْ أَمِنْتُمْ مَنْ فِي السَّمَاءِ أَنْ يُرْسِلَ عَلَيْكُمْ حَاصِبًا ۖ فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ</div>
+                        <div class="ayah-latin font-terminal-f4">Am amintum man fis-samā’i ay yursila ‘alaikum ḥāṣibā, fasata‘lamūna kaifa nażīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Atau apakah kamu merasa aman terhadap Dia yang di langit bahwa Dia tidak akan mengirimkan kepada kamu badai berbatu? Kelak kamu akan mengetahui bagaimana peringatan-Ku.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">18. وَلَقَدْ كَذَّبَ الَّذِينَ مِنْ قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ</div>
+                        <div class="ayah-latin font-terminal-f4">Wa laqad kadzdzaballadzīna min qablihim fakaifa kāna nakīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Sungguh, orang-orang sebelum mereka juga telah mendustakan. Maka betapa dahsyatnya kemurkaan-Ku.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">19. أَوَلَمْ يَرَوْا إِلَى الطَّيْرِ فَوْقَهُمْ صَافَّاتٍ وَيَقْبِضْنَ ۚ مَا يُمْسِكُهُنَّ إِلَّا الرَّحْمَٰنُ ۚ إِنَّهُ بِكُلِّ شَيْءٍ بَصِيرٌ</div>
+                        <div class="ayah-latin font-terminal-f4">Awalam yarau ilaṭ-ṭairi fauqahum ṣāffātin wa yaqbiḍn. Mā yumsikuhunna illar-raḥmān. Innahū bikulli syai’im baṣīr.</div>
+                        <div class="ayah-translation font-terminal-f4">Tidakkah mereka memperhatikan burung-burung yang mengembangkan dan mengatupkan sayapnya di atas mereka? Tidak ada yang menahannya selain Yang Maha Pengasih. Sungguh, Dia Maha Melihat segala sesuatu.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">20. أَمَّنْ هَٰذَا الَّذِي هُوَ جُنْدٌ لَكُمْ يَنْصُرُكُمْ مِنْ دُونِ الرَّحْمَٰنِ ۚ إِنِ الْكَافِرُونَ إِلَّا فِي غُرُورٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Amman hāżalladzī huwa jundul lakum yanṣurukum min dūnir-raḥmān. Inil-kāfirūna illā fī gurūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Atau siapakah yang menjadi pasukan bagimu yang dapat menolongmu selain Yang Maha Pengasih? Orang-orang kafir itu hanyalah berada dalam tipu daya.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">21. أَمَّنْ هَٰذَا الَّذِي يَرْزُقُكُمْ إِنْ أَمْسَكَ رِزْقَهُ ۚ بَلْ لَجُّوا فِي عُتُوٍّ وَنُفُورٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Amman hāżalladzī yarzuqukum in amsaka rizqah. Bal lajū fī ‘utuwwiw wa nufūr.</div>
+                        <div class="ayah-translation font-terminal-f4">Atau siapakah yang akan memberi rezeki kepadamu jika Dia menahan rezeki-Nya? Bahkan mereka terus-menerus dalam kesombongan dan menjauhkan diri.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">22. أَفَمَنْ يَمْشِي مُكِبًّا عَلَىٰ وَجْهِهِ أَهْدَىٰ أَمَّنْ يَمْشِي سَوِيًّا عَلَىٰ صِرَاطٍ مُسْتَقِيمٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Afamay-yamsyī mukibban ‘alā wajhihī ahdā ammay-yamsyī sawiyyan ‘alā ṣirāṭim mustaqīm.</div>
+                        <div class="ayah-translation font-terminal-f4">Apakah orang yang berjalan dengan wajah tertelungkup lebih mendapat petunjuk, atau orang yang berjalan tegak di atas jalan yang lurus?</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">23. قُلْ هُوَ الَّذِي أَنْشَأَكُمْ وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۖ قَلِيلًا مَا تَشْكُرُونَ</div>
+                        <div class="ayah-latin font-terminal-f4">Qul huwalladzī ansya’akum wa ja‘ala lakumus-sam‘a wal-abṣāra wal-af’idah. Qalīlam mā tasykurūn.</div>
+                        <div class="ayah-translation font-terminal-f4">Katakanlah, “Dialah yang menciptakan kamu dan menjadikan bagi kamu pendengaran, penglihatan, dan hati.” Namun sedikit sekali kamu bersyukur.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">24. قُلْ هُوَ الَّذِي ذَرَأَكُمْ فِي الْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ</div>
+                        <div class="ayah-latin font-terminal-f4">Qul huwalladzī żara’akum fil-arḍi wa ilaihi tuḥsyarūn.</div>
+                        <div class="ayah-translation font-terminal-f4">Katakanlah, “Dialah yang menjadikan kamu berkembang di bumi, dan kepada-Nyalah kamu akan dikumpulkan.”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">25. وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِنْ كُنْتُمْ صَادِقِينَ</div>
+                        <div class="ayah-latin font-terminal-f4">Wa yaqūlūna matā hāżal-wa‘du in kuntum ṣādiqīn.</div>
+                        <div class="ayah-translation font-terminal-f4">Mereka berkata, “Kapan janji itu akan terjadi jika kamu orang-orang yang benar?”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">26. قُلْ إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُبِينٌ</div>
+                        <div class="ayah-latin font-terminal-f4">Qul innamal-‘ilmu ‘indallāh, wa innamā ana nażīrum mubīn.</div>
+                        <div class="ayah-translation font-terminal-f4">Katakanlah, “Sesungguhnya ilmu tentang itu hanya ada pada Allah, dan aku hanyalah seorang pemberi peringatan yang jelas.”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">27. فَلَمَّا رَأَوْهُ زُلْفَةً سِيئَتْ وُجُوهُ الَّذِينَ كَفَرُوا وَقِيلَ هَٰذَا الَّذِي كُنْتُمْ بِهِ تَدَّعُونَ</div>
+                        <div class="ayah-latin font-terminal-f4">Falammā ra’auhu zulfatan sī’at wujūhulladzīna kafarū wa qīla hāżalladzī kuntum bihī tadda‘ūn.</div>
+                        <div class="ayah-translation font-terminal-f4">Ketika mereka melihat azab itu sudah dekat, wajah orang-orang kafir menjadi muram dan dikatakan, “Inilah yang dahulu kamu minta agar disegerakan.”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">28. قُلْ أَرَأَيْتُمْ إِنْ أَهْلَكَنِيَ اللَّهُ وَمَنْ مَعِيَ أَوْ رَحِمَنَا فَمَنْ يُجِيرُ الْكَافِرِينَ مِنْ عَذَابٍ أَلِيمٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Qul ara’aitum in ahlakaniyallāhu wa mam ma‘iya au raḥimanā famay-yujīrul-kāfirīna min ‘ażābin alīm.</div>
+                        <div class="ayah-translation font-terminal-f4">Katakanlah, “Tahukah kamu, jika Allah membinasakanku dan orang-orang yang bersamaku atau memberi kami rahmat, siapa yang dapat melindungi orang-orang kafir dari azab yang pedih?”</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">29. قُلْ هُوَ الرَّحْمَٰنُ آمَنَّا بِهِ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُونَ مَنْ هُوَ فِي ضَلَالٍ مُبِينٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Qul huwar-raḥmānu āmannā bihī wa ‘alaihi tawakkalnā. Fasata‘lamūna man huwa fī ḍalālim mubīn.</div>
+                        <div class="ayah-translation font-terminal-f4">Katakanlah, “Dialah Yang Maha Pengasih. Kami beriman kepada-Nya dan kepada-Nya kami bertawakal.” Kelak kamu akan mengetahui siapa yang berada dalam kesesatan yang nyata.</div>
+                    </div>
+
+                    <div class="ayah-item">
+                        <div class="ayah-arabic font-arabic">30. قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَنْ يَأْتِيكُمْ بِمَاءٍ مَعِينٍ</div>
+                        <div class="ayah-latin font-terminal-f4">Qul ara’aitum in aṣbaḥa mā’ukum gauran famay-ya’tīkum bimā’im ma‘īn.</div>
+                        <div class="ayah-translation font-terminal-f4">Katakanlah, “Tahukah kamu jika airmu menjadi surut ke dalam tanah, maka siapa yang akan mendatangkan air yang mengalir bagimu?”</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const openMenu = document.getElementById('openMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const openSurahAlMulk = document.getElementById('openSurahAlMulk');
+        const mainPage = document.getElementById('mainPage');
+        const surahPage = document.getElementById('surahPage');
+        const navTitle = document.getElementById('navTitle');
+        const scrollContainer = document.getElementById('scrollContainer');
+
+        openMenu.addEventListener('click', () => {
+            sidebar.classList.add('open');
+            overlay.classList.add('active');
+        });
+
+        const hideMenu = () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        };
+
+        closeMenu.addEventListener('click', hideMenu);
+        overlay.addEventListener('click', hideMenu);
+
+        openSurahAlMulk.addEventListener('click', () => {
+            mainPage.style.display = 'none';
+            surahPage.style.display = 'block';
+            navTitle.textContent = 'SURAH';
+            navTitle.className = 'nav-title font-orbitron';
+            scrollContainer.scrollTop = 0;
+        });
+    </script>
+</body>
+</html>
